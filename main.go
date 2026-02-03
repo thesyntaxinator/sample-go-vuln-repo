@@ -6,7 +6,7 @@ import (
 
 	"github.com/dgrijalva/jwt-go"
 	"github.com/gin-gonic/gin"
-	"github.com/golang/protobuf/proto"
+	"github.com/miekg/dns"
 	"golang.org/x/crypto/ssh"
 	"gopkg.in/yaml.v2"
 )
@@ -117,12 +117,6 @@ func createSSHClient(host string) error {
 
 	_, err := ssh.Dial("tcp", host+":22", config)
 	return err
-}
-
-// Uses vulnerable gogo/protobuf (CVE-2021-3121)
-func useProtobuf() {
-	// proto.Clone uses vulnerable protobuf implementation
-	_ = proto.Clone
 }
 
 // Uses miekg/dns which pulls in vulnerable golang.org/x/net transitively
